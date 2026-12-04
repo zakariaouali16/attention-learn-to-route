@@ -36,7 +36,13 @@ def pick_model(n_nodes):
 
 
 def load_nodes_file(path):
-    pts = np.loadtxt(path, delimiter=",", dtype=float)
+    if not os.path.isfile(path):
+        raise SystemExit("Nodes file '{}' not found. Create a CSV with one 'x,y' per line, e.g.:\n"
+                         "  0.1,0.2\n  0.5,0.9\n  0.8,0.3".format(path))
+    with open(path) as f:
+        first = f.readline()
+    has_header = any(c.isalpha() for c in first.replace("e", "").replace("E", ""))
+    pts = np.loadtxt(path, delimiter=",", dtype=float, skiprows=1 if has_header else 0, usecols=(0, 1), ndmin=2)
     # Scale into the unit square (what the model was trained on), keeping the aspect ratio
     pts = (pts - pts.min(0)) / max((pts.max(0) - pts.min(0)).max(), 1e-12)
     return pts[None]  # one instance
