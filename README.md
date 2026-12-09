@@ -1,6 +1,7 @@
 > Note: I am currently not able to actively maintain this repository. Please also checkout more recent implementations, e.g. https://github.com/ai4co/rl4co and https://github.com/cpwan/RLOR.
 # 5mins Video
 https://www.dropbox.com/scl/fi/pi5besbnkevba1laq3zpd/5MinVideo.mp4?rlkey=sh7pkkiuu62j81on6v2h3ceg6&st=o926718o&dl=0
+password:1234
 # Attention, Learn to Solve Routing Problems!
 
 Attention based model for learning to solve the Travelling Salesman Problem (TSP) and the Vehicle Routing Problem (VRP), Orienteering Problem (OP) and (Stochastic) Prize Collecting TSP (PCTSP). Training with REINFORCE with greedy rollout baseline.
